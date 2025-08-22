@@ -1,3 +1,5 @@
 _build
 _buildee
-images
+build/
+**/images/
+**/.vscode/

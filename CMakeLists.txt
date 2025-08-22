@@ -2,7 +2,7 @@
 #
 # Parameters
 # ----------
-# - PICO_BOARD                   pico|pico_w|pico2|pico_debug_probe, default "pico"
+# - PICO_BOARD                   pico|pico_w|pico2|pico_debug_probe|waveshare_rp2040_zero, default "pico"
 # - PICOPROBE_VERSION_MAJOR      major version number
 # - PICOPROBE_VERSION_MINOR      minor version number
 # - PICOPROBE_VERSION_PATCH      patch version number
@@ -11,7 +11,7 @@
 # - GIT_HASH                     short git hash
 # - PROJECT                      project name for cmake
 #
-cmake_minimum_required(VERSION 3.12)
+cmake_minimum_required(VERSION 3.15)
 
 #
 # Compile options
@@ -487,7 +487,6 @@ if(PICO_BOARD STREQUAL "pico_w")
     )
 endif()
 
-
 #
 # code resides in flash (in former versions it was in RAM)
 # if you want to force single functions into RAM, use "__no_inline_not_in_flash_func()" from platform.h
@@ -495,3 +494,8 @@ endif()
 pico_set_binary_type(${PROJECT} default)
 
 pico_add_extra_outputs(${PROJECT})
+
+add_custom_command(TARGET ${PROJECT} POST_BUILD
+    COMMAND picotool info -a ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT}.uf2
+    COMMENT "Running picotool on .uf2 file"
+)

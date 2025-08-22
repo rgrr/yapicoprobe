@@ -65,6 +65,10 @@ NOTE: Pico2 / RP2350 can also be used as probe hardware.
 Other RP2040/RP2350 hardware will work as well, e.g. https://mcuoneclipse.com/2023/04/08/open-source-picolink-raspberry-pi-rp2040-cmsis-dap-debug-probe/[picoLink]
 is happy with the firmware image for the Pico.
 
+A small [Waveshare RP2040 Zero](https://www.waveshare.com/wiki/RP2040-Zero) board known to work. A simple adapter board 
+with analogue buffers and level shifting based on simple LM324, switching buffering based on discrete transistors can be build like on
+[this schematics](doc/waveshare_rp2040_zero/yapicoprobe-waveshare-zero.pdf).
+
 Firmware images can be downloaded from https://github.com/rgrr/yapicoprobe/releases[github].
 
 
