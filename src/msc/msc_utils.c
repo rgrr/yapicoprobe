@@ -94,9 +94,11 @@ static void target_disconnect(TimerHandle_t xTimer)
     if (xSemaphoreTake(sema_swd_in_use, 0)) {
         if (is_connected) {
             uint32_t dt_ms = (uint32_t)((time_us_64() - transfer_start_us) / 1000);
+#ifdef OPT_PROBE_DEBUG_OUT
             uint32_t t_bps = (100 * transferred_bytes) / (dt_ms / 10);
             picoprobe_info("=================================== MSC disconnect target: %d bytes transferred, %d bytes/s\n",
                            (int)transferred_bytes, (int)t_bps);
+#endif // OPT_PROBE_DEBUG_OUT
             led_state(LS_MSC_DISCONNECTED);
             if (had_write) {
                 if (USE_RP2040()) {
