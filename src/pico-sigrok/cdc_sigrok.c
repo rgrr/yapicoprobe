@@ -311,8 +311,9 @@ void cdc_sigrok_rx_cb(void)
 
 
 
-void cdc_sigrok_thread()
+void cdc_sigrok_thread(void* arg)
 {
+    (void)arg;
 
     for (;;) {
         static uint8_t cdc_tx_buf[CFG_TUD_CDC_TX_BUFSIZE];
